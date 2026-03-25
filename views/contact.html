@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <nav>
+    <a href="/" class="logo">MonApp</a>
+    <a href="/">Accueil</a>
+    <a href="/about">About</a>
+    <a href="/contact">Contact</a>
+  </nav>
+  <main>
+    <h1>Contact</h1>
+
+    <div id="success-msg" class="success" style="display:none">
+      Message envoyé !
+    </div>
+
+    <form action="/contact" method="POST">
+      <label>Nom</label>
+      <input type="text" name="nom" placeholder="Ton nom" required>
+
+      <label>Email</label>
+      <input type="email" name="email" placeholder="ton@email.com" required>
+
+      <label>Message</label>
+      <textarea name="message" rows="5" placeholder="Ton message..." required></textarea>
+
+      <button type="submit">Envoyer</button>
+    </form>
+  </main>
+
+  <script>
+    const params = new URLSearchParams(window.location.search)
+    if (params.get('sent') === '1') {
+      document.getElementById('success-msg').style.display = 'block'
+    }
+  </script>
+</body>
+</html>
